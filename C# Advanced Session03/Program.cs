@@ -44,6 +44,39 @@
 
 
             #endregion
+
+            #region Exercise 2
+            SortedDictionary<int, string> leaderboard = new SortedDictionary<int, string>();
+            leaderboard.Add(500,"Ahmed");
+            leaderboard.Add(200,"Sara");
+            leaderboard.Add(800,"Ali");
+            leaderboard.Add(350,"Mona");
+            Console.WriteLine();
+            Console.WriteLine("=== All Entries ===");
+            Helper.PrintDictionary(leaderboard);
+            int firstKey = leaderboard.Keys.First();
+            string firstValue = leaderboard.Values.First();
+            Console.WriteLine($"First Key : {firstKey}");
+            Console.WriteLine($"First Value : {firstValue}");
+            Console.WriteLine();
+            bool existScore = leaderboard.ContainsKey(500);
+            Console.WriteLine($"Is there any score that equals 500? {existScore}");
+            Console.WriteLine();
+            string? player = leaderboard.GetValueOrDefault(999);
+            if(player!=null)
+            {
+                Console.WriteLine($" There is player with score 999 his name is {player}");
+            }
+            else
+            {
+                Console.WriteLine("No player has a score of  999");
+            }
+            Console.WriteLine();
+            leaderboard.Remove(200);
+            Console.WriteLine("=== Updated List ===");
+            Helper.PrintDictionary(leaderboard);
+            Console.WriteLine();
+            #endregion
         }
     }
 }

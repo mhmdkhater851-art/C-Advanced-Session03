@@ -46,5 +46,12 @@ namespace C__Advanced_Session03
             }
             return result;
         }
+        public static void PrintDictionary<TKey, TValue>(SortedDictionary<TKey, TValue> pairs)
+        {
+            foreach (KeyValuePair<TKey, TValue> pair in pairs)
+            {
+                Console.WriteLine($"{pair.Key}={pair.Value}");
+            }
+        }
     }
 }
