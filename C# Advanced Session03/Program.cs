@@ -77,6 +77,47 @@
             Helper.PrintDictionary(leaderboard);
             Console.WriteLine();
             #endregion
+
+            #region Exercise 3
+            Dictionary<string, string> phoneBook = new Dictionary<string, string>();
+            phoneBook.Add("Ahmed", "0100");
+            phoneBook.Add("Sara", "0200");
+            phoneBook.Add("Ali", "0300");
+            phoneBook.Add("Mona", "0400");
+
+            phoneBook["Omar"] = "0500";
+
+            try
+            {
+                phoneBook.Add("Ahmed", "0999");  
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+            Console.WriteLine();
+
+            bool added = phoneBook.TryAdd("Ahmed", "0999");
+            Console.WriteLine($"Adding Ahmed again succeeded? {added}");
+            Console.WriteLine();
+            if (phoneBook.ContainsKey("Khaled"))
+            {
+                Console.WriteLine($"Khaled's number: {phoneBook["Khaled"]}");
+            }
+            else
+            {
+                Console.WriteLine("Khaled not found in phone book.");
+            }
+            Console.WriteLine();
+
+            string resultFallbacked = phoneBook.GetValueOrDefault("Khaled", "Not Found");
+            Console.WriteLine($"Khaled's number (with fallback): {resultFallbacked}");
+            Console.WriteLine();
+
+            Console.WriteLine(string.Join(", ", phoneBook.Keys));
+            Console.WriteLine(string.Join(", ", phoneBook.Values));
+            Console.WriteLine();
+            #endregion
         }
     }
 }
