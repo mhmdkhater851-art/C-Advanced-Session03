@@ -182,6 +182,30 @@
             Console.WriteLine();
 
             #endregion
+
+            #region Exercise 6
+            Stack<string> browserHistory = new Stack<string>();
+            browserHistory.Push("google.com");
+            browserHistory.Push("github.com");
+            browserHistory.Push("stackoverflow.com");
+            browserHistory.Push("youtube.com");
+            browserHistory.Push("claude.ai");
+            Console.WriteLine($"Current page :{browserHistory.Peek()}");
+            Console.WriteLine();
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"Leaving: {browserHistory.Pop()}");
+            }
+            Console.WriteLine();
+            Console.WriteLine($"Current page after going back:{browserHistory.Peek()}");
+            Console.WriteLine();
+            browserHistory.Clear();
+            bool isPopped = browserHistory.TryPop(out string? page);
+            Console.WriteLine("Returns false because the stack is empty without throwing an exception:");
+            Console.WriteLine($"Success: {isPopped}");
+            Console.WriteLine($"Page: {page}");
+
+            #endregion
         }
     }
 }
