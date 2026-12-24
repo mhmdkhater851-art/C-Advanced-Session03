@@ -156,6 +156,32 @@
             Console.WriteLine();
 
             #endregion
+
+            #region Exercise 5
+            Queue<string> printQueue = new Queue<string>();
+            printQueue.Enqueue("Report.pdf");
+            printQueue.Enqueue("Invoice.pdf");
+            printQueue.Enqueue("Letter.docx");
+            printQueue.Enqueue("Resume.pdf");
+            printQueue.Enqueue("Photo.jpg");
+            Console.WriteLine($"=== The Queue Count :{printQueue.Count} ===");
+            Console.WriteLine("=== The Queue Contents ===");
+            Helper.PrintQueue(printQueue);
+            Console.WriteLine();
+            Console.WriteLine($"Next document: {printQueue.Peek()}");
+            Console.WriteLine();
+            while (printQueue.Count > 0)
+            {
+                Console.WriteLine($"Printing: {printQueue.Dequeue()}");
+            }
+            bool isDequeued = printQueue.TryDequeue(out string? document);
+            Console.WriteLine(" Returns false because the queue is empty without throwing an exception:");
+            Console.WriteLine($"Success: {isDequeued}");
+            Console.WriteLine($"Document: {document}");
+            
+            Console.WriteLine();
+
+            #endregion
         }
     }
 }

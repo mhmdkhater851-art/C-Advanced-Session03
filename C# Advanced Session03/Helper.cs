@@ -63,5 +63,14 @@ namespace C__Advanced_Session03
 
             Console.WriteLine();
         }
+       public static void PrintQueue<T>(Queue<T> queue)
+        {
+            foreach (T item in queue)
+            {
+                Console.Write(item + " ");
+            }
+
+            Console.WriteLine();
+        }
     }
 }
