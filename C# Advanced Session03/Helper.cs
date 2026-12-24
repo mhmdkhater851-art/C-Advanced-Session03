@@ -53,5 +53,15 @@ namespace C__Advanced_Session03
                 Console.WriteLine($"{pair.Key}={pair.Value}");
             }
         }
+
+        public static void PrintSets<T>(HashSet<T> set)
+        {
+            foreach (T item in set)
+            {
+                Console.Write(item + " ");
+            }
+
+            Console.WriteLine();
+        }
     }
 }

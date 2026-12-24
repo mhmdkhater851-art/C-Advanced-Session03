@@ -118,6 +118,44 @@
             Console.WriteLine(string.Join(", ", phoneBook.Values));
             Console.WriteLine();
             #endregion
+
+            #region Exercise 4
+            HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            emails.Add("ahmed@test.com");
+            emails.Add("AHMED@test.com");
+            emails.Add("sara@test.com");
+            emails.Add("Sara@Test.Com");
+            Console.WriteLine($"Count: {emails.Count}");
+            // Count = 2
+            // Because the HashSet was created with StringComparer.OrdinalIgnoreCase,
+            // it treats strings that differ only in letter case as the same value.
+            // So "ahmed@test.com" and "AHMED@test.com" are considered duplicates,
+            // and only the first one added is kept. The same applies to
+            // "sara@test.com" and "Sara@Test.Com". A HashSet also never stores
+            // duplicates — any later Add() call for a value it already considers
+            // equal is simply ignored (no exception, no replacement).
+            HashSet<int> setA = new HashSet<int> { 1, 2, 3, 4, 5 };
+            HashSet<int> setB = new HashSet<int> { 4, 5, 6, 7, 8 };
+            HashSet<int> copyOfA1 = new HashSet<int>(setA);
+            HashSet<int> copyOfA2 = new HashSet<int>(setA);
+            HashSet<int> copyOfA3 = new HashSet<int>(setA);
+            copyOfA1.UnionWith(setB);
+            copyOfA2.IntersectWith(setB);
+            copyOfA3.ExceptWith(setB);
+            Console.WriteLine("=== Result of UnionWith ===");
+            Helper.PrintSets(copyOfA1);
+            Console.WriteLine();
+            Console.WriteLine("=== Result of IntersectWith ===");
+            Helper.PrintSets(copyOfA2);
+            Console.WriteLine();
+            Console.WriteLine("=== Result of ExceptWith ===");
+            Helper.PrintSets(copyOfA3);
+            Console.WriteLine();
+            HashSet<int> setC = new HashSet<int> { 1, 2 };
+            Console.WriteLine($"Is {1,2} a subset of Set A? {setC.IsSubsetOf(setA)}");
+            Console.WriteLine();
+
+            #endregion
         }
     }
 }
